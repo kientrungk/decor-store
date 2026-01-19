@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art & Decor - Tranh Trang Trí Cao Cấp</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #2c2c2c;
+            background: #fafafa;
+        }
+
+        .header {
+            background: #fff;
+            padding: 20px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2c2c2c;
+            letter-spacing: 2px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .btn-zalo {
+            background: #0068FF;
+            color: white;
+        }
+
+        .btn-zalo:hover {
+            background: #0052cc;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,104,255,0.3);
+        }
+
+        .btn-messenger {
+            background: linear-gradient(45deg, #00B2FF, #006AFF);
+            color: white;
+        }
+
+        .btn-messenger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,106,255,0.3);
+        }
+
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #2c2c2c;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #666;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .products-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #2c2c2c;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(189, 195, 199, 0.3) 0%, rgba(44, 62, 80, 0.3) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .product-card:hover .product-image::before {
+            opacity: 1;
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .quick-view {
+            background: white;
+            color: #2c2c2c;
+            padding: 15px 40px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .quick-view:hover {
+            background: #2c2c2c;
+            color: white;
+        }
+
+        .product-info {
+            padding: 30px;
+        }
+
+        .product-category {
+            font-size: 0.85rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 400;
+            color: #2c2c2c;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            color: #2c2c2c;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .product-desc {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.6;
+        }
+
+        .order-btn {
+            width: 100%;
+            padding: 15px;
+            background: #2c2c2c;
+            color: white;
+            border: 2px solid #2c2c2c;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .order-btn:hover {
+            background: white;
+            color: #2c2c2c;
+        }
+
+        .features {
+            padding: 80px 0;
+            background: #2c2c2c;
+            color: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-top: 60px;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 25px;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .feature-desc {
+            color: #aaa;
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.8;
+        }
+
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .btn-large {
+            padding: 20px 50px;
+            font-size: 1.1rem;
+        }
+
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .footer-section p {
+            color: #aaa;
+            margin-bottom: 12px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: #2c2c2c;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.3rem;
+        }
+
+        .social-link:hover {
+            background: white;
+            color: #2c2c2c;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #666;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .floating-contact {
+            position: fixed;
+            right: 30px;
+            bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 999;
+        }
+
+        .floating-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            text-decoration: none;
+            font-size: 1.8rem;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .floating-zalo {
+            background: #0068FF;
+            color: white;
+        }
+
+        .floating-messenger {
+            background: linear-gradient(45deg, #00B2FF, #006AFF);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">ART & DECOR</div>
+                <div class="contact-buttons">
+                    <a href="https://zalo.me/0123456789" class="btn btn-zalo" target="_blank">
+                        💬 Zalo
+                    </a>
+                    <a href="https://m.me/yourfanpage" class="btn btn-messenger" target="_blank">
+                        📱 Messenger
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>NGHỆ THUẬT TÔ ĐIỂM KHÔNG GIAN</h1>
+            <p>Bộ sưu tập tranh trang trí và đồ decor cao cấp</p>
+        </div>
+    </section>
+
+    <section class="products-section">
+        <div class="container">
+            <h2 class="section-title">BỘ SƯU TẬP</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="product-overlay">
+                            <button class="quick-view" onclick="order('Tranh Abstract Hiện Đại')">XEM NHANH</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Tranh Canvas</div>
+                        <h3 class="product-title">Tranh Abstract Hiện Đại</h3>
+                        <div class="product-price">850.000đ</div>
+                        <p class="product-desc">Tranh canvas cao cấp, màu sắc tinh tế, phù hợp không gian hiện đại</p>
+                        <button class="order-btn" onclick="order('Tranh Abstract Hiện Đại')">ĐẶT HÀNG NGAY</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div class="product-overlay">
+                            <button class="quick-view" onclick="order('Tranh Hoa Sang Trọng')">XEM NHANH</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Tranh Hoa</div>
+                        <h3 class="product-title">Tranh Hoa Sang Trọng</h3>
+                        <div class="product-price">720.000đ</div>
+                        <p class="product-desc">Họa tiết hoa tinh tế, tông màu pastel nhẹ nhàng, thanh lịch</p>
+                        <button class="order-btn" onclick="order('Tranh Hoa Sang Trọng')">ĐẶT HÀNG NGAY</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div class="product-overlay">
+                            <button class="quick-view" onclick="order('Tranh Phong Cảnh Biển')">XEM NHANH</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Phong Cảnh</div>
+                        <h3 class="product-title">Tranh Phong Cảnh Biển</h3>
+                        <div class="product-price">680.000đ</div>
+                        <p class="product-desc">Khung cảnh biển thơ mộng, mang đến cảm giác bình yên, thư giãn</p>
+                        <button class="order-btn" onclick="order('Tranh Phong Cảnh Biển')">ĐẶT HÀNG NGAY</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                        <div class="product-overlay">
+                            <button class="quick-view" onclick="order('Decor Tối Giản')">XEM NHANH</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Đồ Decor</div>
+                        <h3 class="product-title">Decor Tối Giản</h3>
+                        <div class="product-price">450.000đ</div>
+                        <p class="product-desc">Phụ kiện trang trí minimalist, chất liệu cao cấp, bền đẹp</p>
+                        <button class="order-btn" onclick="order('Decor Tối Giản')">ĐẶT HÀNG NGAY</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                        <div class="product-overlay">
+                            <button class="quick-view" onclick="order('Tranh Line Art')">XEM NHANH</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Line Art</div>
+                        <h3 class="product-title">Tranh Line Art</h3>
+                        <div class="product-price">590.000đ</div>
+                        <p class="product-desc">Nghệ thuật đường nét tối giản, phong cách Bắc Âu hiện đại</p>
+                        <button class="order-btn" onclick="order('Tranh Line Art')">ĐẶT HÀNG NGAY</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);">
+                        <div class="product-overlay">
+                            <button class="quick-view" onclick="order('Tranh Hoàng Hôn')">XEM NHANH</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Phong Cảnh</div>
+                        <h3 class="product-title">Tranh Hoàng Hôn</h3>
+                        <div class="product-price">780.000đ</div>
+                        <p class="product-desc">Cảnh hoàng hôn ấm áp, tạo điểm nhấn ấn tượng cho phòng khách</p>
+                        <button class="order-btn" onclick="order('Tranh Hoàng Hôn')">ĐẶT HÀNG NGAY</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">CAM KẾT CỦA CHÚNG TÔI</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">✨</div>
+                    <h3 class="feature-title">Chất Lượng Cao Cấp</h3>
+                    <p class="feature-desc">Sản phẩm được tuyển chọn kỹ lưỡng, đảm bảo chất lượng tốt nhất</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🚚</div>
+                    <h3 class="feature-title">Giao Hàng Toàn Quốc</h3>
+                    <p class="feature-desc">Đóng gói cẩn thận, giao hàng nhanh chóng và an toàn</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💎</div>
+                    <h3 class="feature-title">Giá Cả Hợp Lý</h3>
+                    <p class="feature-desc">Cam kết giá tốt nhất, nhiều ưu đãi hấp dẫn</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🛡️</div>
+                    <h3 class="feature-title">Đổi Trả Dễ Dàng</h3>
+                    <p class="feature-desc">Chính sách đổi trả trong 7 ngày, hỗ trợ nhiệt tình</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">BẮT ĐẦU MUA SẮM NGAY</h2>
+            <p style="font-size: 1.2rem; color: #666; font-family: 'Segoe UI', sans-serif;">Liên hệ với chúng tôi để được tư vấn chi tiết</p>
+            <div class="cta-buttons">
+                <a href="https://zalo.me/0123456789" class="btn btn-zalo btn-large" target="_blank">
+                    💬 Chat qua Zalo
+                </a>
+                <a href="https://m.me/yourfanpage" class="btn btn-messenger btn-large" target="_blank">
+                    📱 Nhắn Messenger
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>VỀ CHÚNG TÔI</h3>
+                    <p>Art & Decor - Đơn vị cung cấp tranh trang trí và đồ decor cao cấp, mang nghệ thuật đến mọi không gian sống.</p>
+                    <div class="social-links">
+                        <a href="https://zalo.me/0123456789" class="social-link" target="_blank">💬</a>
+                        <a href="https://m.me/yourfanpage" class="social-link" target="_blank">📱</a>
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">📷</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>LIÊN HỆ</h3>
+                    <p>📞 Hotline: 0123 456 789</p>
+                    <p>📧 Email: contact@artdecor.vn</p>
+                    <p>📍 Địa chỉ: Bắc Ninh, Việt Nam</p>
+                    <p>⏰ Thứ 2 - CN: 8:00 - 20:00</p>
+                </div>
+                <div class="footer-section">
+                    <h3>CHÍNH SÁCH</h3>
+                    <p>• Đổi trả trong 7 ngày</p>
+                    <p>• Bảo hành sản phẩm</p>
+                    <p>• Thanh toán linh hoạt</p>
+                    <p>• Giao hàng toàn quốc</p>
+                </div>
+                <div class="footer-section">
+                    <h3>HỖ TRỢ</h3>
+                    <p>• Hướng dẫn đặt hàng</p>
+                    <p>• Hướng dẫn thanh toán</p>
+                    <p>• Câu hỏi thường gặp</p>
+                    <p>• Chăm sóc khách hàng</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2024 Art & Decor. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="floating-contact">
+        <a href="https://zalo.me/0326386829" class="floating-btn floating-zalo" target="_blank" title="Chat Zalo">
+            💬
+        </a>
+        <a href="https://m.me/https://www.facebook.com/profile.php?id=61575888661747" class="floating-btn floating-messenger" target="_blank" title="Chat Messenger">
+            📱
+        </a>
+    </div>
+
+    <script>
+        function order(productName) {
+            const message = `Chào bạn! 👋
+
+Cảm ơn bạn đã quan tâm đến sản phẩm:
+📦 ${productName}
+
+Vui lòng chọn cách liên hệ:
+
+💬 Zalo: https://zalo.me/0326386829
+📱 Messenger: https://m.me/yourfanpage
+📞 Hotline:0326386829
+
+Chúng tôi sẽ tư vấn chi tiết cho bạn! ✨`;
+            
+            if (confirm(message + '\n\nNhấn OK để mở Zalo, Cancel để mở Messenger')) {
+                window.open('https://zalo.me/0326386829', '_blank');
+            } else {
+                window.open('https://m.me/yourfae', '_blank')
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
